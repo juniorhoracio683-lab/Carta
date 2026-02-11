@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Para Diana ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: black;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        /* ✨ Estrellas */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.2; }
+            to { opacity: 1; }
+        }
+
+        h1 {
+            margin-top: 60px;
+            font-size: 50px;
+            color: #ff4d6d;
+            text-shadow: 0 0 20px red;
+            position: relative;
+            z-index: 2;
+        }
+
+        p {
+            font-size: 22px;
+            margin: 20px;
+            min-height: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 🔥 Fuego */
+        .fire {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top,
+                #ff0000,
+                #ff4500,
+                #ff8c00,
+                rgba(255,140,0,0.3),
+                transparent);
+            filter: blur(8px);
+            animation: fireMove 0.2s infinite alternate;
+        }
+
+        @keyframes fireMove {
+            from { transform: scaleY(1); }
+            to { transform: scaleY(1.1); }
+        }
+
+        /* ❤️ Corazones explosión */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: explode 1s forwards;
+        }
+
+        @keyframes explode {
+            to {
+                transform: translate(var(--x), var(--y));
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Diana ❤️</h1>
+    <p id="mensaje"></p>
+
+    <div class="fire"></div>
+
+<script>
+    /* ✨ Crear estrellas */
+    for (let i = 0; i < 100; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+        document.body.appendChild(star);
+    }
+
+    /* 💌 Texto tipo cine */
+    const texto = "Eres mi chispa en la oscuridad, Diana... 🔥❤️";
+    let i = 0;
+    function escribir() {
+        if (i < texto.length) {
+            document.getElementById("mensaje").innerHTML += texto.charAt(i);
+            i++;
+            setTimeout(escribir, 60);
+        }
+    }
+    escribir();
+
+    /* ❤️ Explosión de corazones al tocar */
+    document.addEventListener("click", function(e) {
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = e.clientX + "px";
+            heart.style.top = e.clientY + "px";
+
+            const x = (Math.random() - 0.5) * 200 + "px";
+            const y = (Math.random() - 0.5) * 200 + "px";
+            heart.style.setProperty('--x', x);
+            heart.style.setProperty('--y', y);
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 1000);
+        }
+    });
+</script>
+
+</body>
+</html>
